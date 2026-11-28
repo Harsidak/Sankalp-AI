@@ -1,23 +1,20 @@
 package com.util;
 
-import java.io.BufferedReader;
-import java.io.IOException;
-import java.io.InputStreamReader;
+import java.util.Scanner;
 
 public class Input {
-    private static BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+    private static Scanner scanner = new Scanner(System.in);
 
-    public static String text(String question) throws IOException {
+    public static String text(String question) {
         System.out.print(question);
-        String line = reader.readLine();
-        if (line == null) {
+        if (!scanner.hasNextLine()) {
             return "0";
         }
-        return line.trim();
+        return scanner.nextLine().trim();
     }
 
     // Keeps asking until the user types a whole number.
-    public static int number(String question) throws IOException {
+    public static int number(String question) {
         while (true) {
             String line = text(question);
             try {

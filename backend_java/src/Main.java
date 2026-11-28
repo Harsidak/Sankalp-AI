@@ -1,5 +1,3 @@
-import com.util.AppException;
-import java.io.IOException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -26,29 +24,33 @@ public class Main {
     private static TagDao tags;
     private static ReportDao report;
 
-    public static void main(String[] args) throws Exception {
-        Connection con = Db.connect();
-        System.out.println("Connected to MySQL.");
-        users = new UserDao(con);
-        checkIns = new CheckInDao(con);
-        habits = new HabitDao(con);
-        journal = new JournalDao(con);
-        tags = new TagDao(con);
-        report = new ReportDao(con);
+    public static void main(String[] args) {
+        try {
+            Connection con = Db.connect();
+            System.out.println("Connected to MySQL.");
+            users = new UserDao(con);
+            checkIns = new CheckInDao(con);
+            habits = new HabitDao(con);
+            journal = new JournalDao(con);
+            tags = new TagDao(con);
+            report = new ReportDao(con);
 
-        System.out.println("=== SANKALP : mood & habit tracker ===");
-        User user = loginScreen();
-        if (user != null) {
-            System.out.print("\nWelcome, ");
-            user.show();
-            mainMenu(user.getId());
+            System.out.println("=== SANKALP : mood & habit tracker ===");
+            User user = loginScreen();
+            if (user != null) {
+                System.out.print("\nWelcome, ");
+                user.show();
+                mainMenu(user.getId());
+            }
+            con.close();
+            System.out.println("Goodbye!");
+        } catch (Exception e) {
+            System.out.println("Could not run: " + e.getMessage());
         }
-        con.close();
-        System.out.println("Goodbye!");
     }
 
     // Asks until the user logs in (returns the User) or chooses exit (returns null).
-    private static User loginScreen() throws Exception {
+    private static User loginScreen() {
         while (true) {
             System.out.println("\n1. Login\n2. Register\n0. Exit");
             int choice = Input.number("Choose: ");
@@ -67,6 +69,7 @@ public class Main {
                     String password = Input.text("Password: ");
                     users.register(email, password, name);
                     System.out.println("Account created. Now log in.");
+
                 } else if (choice == 0) {
                     return null;
                 }
@@ -80,7 +83,7 @@ public class Main {
         }
     }
 
-    private static void mainMenu(int userId) throws Exception {
+    private static void mainMenu(int userId) {
         while (true) {
             System.out.println();
             System.out.println("--- CHECK-INS ---");
@@ -187,12 +190,8 @@ public class Main {
                     default:
                         System.out.println("Please choose a number from the menu.");
                 }
-            } catch (AppException e) {
+            } catch (Exception e) {
                 System.out.println("Problem: " + e.getMessage());
-            } catch (SQLException e) {
-                System.out.println("Database error: " + e.getMessage());
-            } catch (IOException e) {
-                System.out.println("File error: " + e.getMessage());
             }
         }
     }

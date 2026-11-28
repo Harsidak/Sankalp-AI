@@ -1,6 +1,7 @@
-DROP DATABASE IF EXISTS sankalp_java;
 CREATE DATABASE sankalp_java CHARACTER SET utf8mb4;
+
 USE sankalp_java;
+
 CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     email VARCHAR(100) NOT NULL UNIQUE,
