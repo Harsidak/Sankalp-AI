@@ -6,7 +6,7 @@ import java.sql.SQLException;
 
 // The only place that knows how to reach MySQL (MySQL Connector's MysqlDataSource). Put your own MySQL password in PASSWORD.
 public class Db {
-    private static final String PASSWORD = "your_pass";
+    private static final String PASSWORD = "Sankalp@123"; 
 
     public static Connection connect() throws SQLException {
         MysqlDataSource ds = new MysqlDataSource();
