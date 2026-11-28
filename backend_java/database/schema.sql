@@ -95,3 +95,46 @@ INSERT INTO journal (user_id, title, content, created_at) VALUES
 (1, 'Sleep problems', 'Could not sleep. Will try meditation before bed.', DATE_SUB(NOW(), INTERVAL 5 DAY)),
 (1, 'Small win', 'Finished my project report and started reading again.', DATE_SUB(NOW(), INTERVAL 1 DAY));
 INSERT INTO journal_tags (journal_id, tag_id) VALUES (1, 1), (1, 3), (2, 2), (3, 3), (4, 1);
+INSERT INTO users (email, password_hash, full_name) VALUES
+('priya@sankalp.app', SHA2('priya1234', 256), 'Priya Sharma'),
+('rahul@sankalp.app', SHA2('rahul1234', 256), 'Rahul Verma');
+INSERT INTO checkins (user_id, checkin_date, mood, energy, note) VALUES
+(2, DATE_SUB(CURDATE(), INTERVAL 1 DAY), 5, 5, 'Morning yoga felt great'),
+(2, DATE_SUB(CURDATE(), INTERVAL 2 DAY), 4, 4, 'Good study session'),
+(2, DATE_SUB(CURDATE(), INTERVAL 3 DAY), 4, 3, 'Busy but happy'),
+(2, DATE_SUB(CURDATE(), INTERVAL 4 DAY), 3, 3, 'Normal day'),
+(2, DATE_SUB(CURDATE(), INTERVAL 5 DAY), 5, 4, 'Won the quiz'),
+(2, DATE_SUB(CURDATE(), INTERVAL 7 DAY), 3, 2, 'Low energy'),
+(2, DATE_SUB(CURDATE(), INTERVAL 8 DAY), 4, 4, 'Coffee with friends'),
+(2, DATE_SUB(CURDATE(), INTERVAL 10 DAY), 2, 3, 'Deadline pressure'),
+(2, DATE_SUB(CURDATE(), INTERVAL 12 DAY), 4, 5, 'Started the new project'),
+(3, DATE_SUB(CURDATE(), INTERVAL 1 DAY), 2, 2, 'Could not focus'),
+(3, DATE_SUB(CURDATE(), INTERVAL 2 DAY), 3, 3, 'Okay day'),
+(3, DATE_SUB(CURDATE(), INTERVAL 3 DAY), 3, 4, 'Played football'),
+(3, DATE_SUB(CURDATE(), INTERVAL 4 DAY), 1, 2, 'Very stressed about viva'),
+(3, DATE_SUB(CURDATE(), INTERVAL 6 DAY), 4, 4, 'Finished the lab file'),
+(3, DATE_SUB(CURDATE(), INTERVAL 9 DAY), 5, 5, 'Best day this month'),
+(3, DATE_SUB(CURDATE(), INTERVAL 11 DAY), 3, 3, 'Average');
+INSERT INTO habits (user_id, name) VALUES
+(2, 'Yoga'), (2, 'Drink 8 glasses of water'), (2, 'Write gratitude list'),
+(3, 'Go to the gym'), (3, 'Sleep before 11 pm');
+INSERT INTO habit_logs (habit_id, done_date) VALUES
+(4, DATE_SUB(CURDATE(), INTERVAL 1 DAY)),
+(4, DATE_SUB(CURDATE(), INTERVAL 2 DAY)),
+(4, DATE_SUB(CURDATE(), INTERVAL 3 DAY)),
+(4, DATE_SUB(CURDATE(), INTERVAL 5 DAY)),
+(5, DATE_SUB(CURDATE(), INTERVAL 1 DAY)),
+(5, DATE_SUB(CURDATE(), INTERVAL 3 DAY)),
+(6, DATE_SUB(CURDATE(), INTERVAL 2 DAY)),
+(7, DATE_SUB(CURDATE(), INTERVAL 3 DAY)),
+(7, DATE_SUB(CURDATE(), INTERVAL 6 DAY)),
+(8, DATE_SUB(CURDATE(), INTERVAL 1 DAY)),
+(8, DATE_SUB(CURDATE(), INTERVAL 2 DAY));
+INSERT INTO tags (user_id, name) VALUES (2, 'yoga'), (2, 'college'), (2, 'friends'), (3, 'sports'), (3, 'exams');
+INSERT INTO journal (user_id, title, content, created_at) VALUES
+(2, 'Yoga streak', 'Three days of yoga in a row. My mind feels calmer and I sleep better.', DATE_SUB(NOW(), INTERVAL 2 DAY)),
+(2, 'Quiz win', 'Scored full marks in the Java quiz. Celebrated with friends after college.', DATE_SUB(NOW(), INTERVAL 5 DAY)),
+(2, 'Deadline stress', 'Three assignments due this week. Making a small plan to finish one each day.', DATE_SUB(NOW(), INTERVAL 10 DAY)),
+(3, 'Viva fear', 'Very nervous about the viva. Revised the notes twice but still feel stressed.', DATE_SUB(NOW(), INTERVAL 4 DAY)),
+(3, 'Football evening', 'Played football with the hostel team. Felt tired but really happy afterwards.', DATE_SUB(NOW(), INTERVAL 3 DAY));
+INSERT INTO journal_tags (journal_id, tag_id) VALUES (5, 4), (6, 5), (6, 6), (7, 5), (8, 8), (9, 7);
