@@ -1,0 +1,13 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.0
+sqlalchemy[asyncio]==2.0.35
+aiomysql==0.2.0
+PyMySQL==1.1.1  # 1.2 changed ping(), which breaks pool_pre_ping in SQLAlchemy 2.0.35 + aiomysql
+cryptography==43.0.1
+pydantic==2.9.0
+pydantic-settings==2.5.0
+email-validator==2.2.0
+bcrypt==4.0.1
+PyJWT==2.9.0
+openai==1.51.0
+sse-starlette==2.1.0

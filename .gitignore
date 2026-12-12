@@ -1,73 +1,36 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
-.Python
 .venv/
 venv/
-env/
-*.egg-info/
-dist/
-build/
-.eggs/
-
-# Environment
-.env
-.env.local
-.env.production
-
-# IDE
-.vscode/
-.idea/
-*.swp
-*.swo
-*~
+.pytest_cache/
+.coverage
+htmlcov/
+*.db
 
 # Node
 node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# Build
 dist/
-build/
+*.log
 
-# Data
-chroma_data/
-*.db
-*.sqlite3
-uploads/
+# Java
+java/out/
+java/db.properties
+java/journal_export.txt
 
-# OS
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.vscode/
+.idea/
+.claude/
+CLAUDE.md
+*.swp
 .DS_Store
 Thumbs.db
 
-# Testing
-.coverage
-htmlcov/
-.pytest_cache/
-
-# Docker
-*.log
-
-# Tooling
-*.toml
-.python-version
-
-# Editor
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
-!.vscode/extensions.json
-
-# Vite
-dist-ssr
-*.local
-
-# College report & presentation docs
+# Private coursework documents
 College report/
-[Cc]ollege*/
