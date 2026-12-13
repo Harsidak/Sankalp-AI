@@ -10,4 +10,5 @@ email-validator==2.2.0
 bcrypt==4.0.1
 PyJWT==2.9.0
 openai==1.51.0
+httpx==0.27.0  # openai 1.51 passes proxies=, which httpx 0.28 removed
 sse-starlette==2.1.0
