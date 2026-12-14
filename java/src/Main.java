@@ -16,8 +16,9 @@ import com.util.Db;
 import com.util.Input;
 
 public class Main {
+    //Main class
+    
     private static final int DUPLICATE_ENTRY = 1062;
-
     private static UserDao users;
     private static CheckInDao checkIns;
     private static HabitDao habits;
